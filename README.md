@@ -7,11 +7,11 @@
 
 I wanted an automated way to summarize the effort I had put into various writing projects as a heatmap.
 The GitHub commit heatmap is motivating and encourages frequent commits.
-I can gain a similar motivational boost by displaying a public heat map of the hours I spend working on journal articles and grant applications each day.
+I can get a similar motivational boost by displaying a public heatmap of the hours I spend working on journal articles and grant applications each day.
 I started posting this on December 4, 2024.
 Time will tell if this practice makes a difference.
 
-Note that I broke my leg in two ways on September 30, 2025. 
+Note that I broke my leg in two places on September 30, 2025. 
 I had seven operations: five to carve out bacteria-infected flesh and bone.
 I was bedridden for months.
 
@@ -21,7 +21,7 @@ I was bedridden for months.
 
 Comparing multiple years reveals seasonal patterns.
 The heat map also reveals periods when I have great difficulty completing my daily writing.
-For me, this happens when I am collecting X-ray diffraction data around the clock for several days and preparing multiple presentations concurrently.
+For me, this happens when I collect X-ray diffraction data around the clock for several days and prepare multiple presentations concurrently.
 This identifies an area where I need to develop better self-regulation, such as not committing to two talks in the same two-week period.
 I can generally maintain my writing schedule despite teaching, traveling to and attending scientific conferences, and serving on Grant review panels.
 
@@ -33,11 +33,10 @@ I wrote and deployed `hmj.py` in November 2023.
 It made a difference in the effort expended in 2024 compared to 2023.
 The script `hmgj.py` combines grant- and research-article writing efforts.
 
-
 ## How it works
 
 1. I track time spent on various projects by project number and project directory name in an SQLite database, `my time.db`. I view and edit this database with DB Browser for SQLite. The schema for the database table `zTimeSpent` is given below for reproducibility.
-2. `hmj.py` reads the database file and searches for journal article entries by project number. Mine are in the range of 1 to 999. It sums the hours spent per day and generates the heatmap via matplotlib.
+2. `hmj.py` reads the database file and searches for journal article entries by project number. Mine are in the range 1-999. It sums the hours spent per day and generates the heatmap via matplotlib.
 3. A cron job to run `./hmj.py` every morning at 4:00 a.m. I stare at the displayed image and then get back to writing.
 
 ### SQL code to generate the table zTimeSpent
@@ -60,12 +59,12 @@ CREATE TABLE "zTimeSpent" (
 
 ## Installation
 
-1. Assign project numbers to projects in a separate database or spreadsheet. I also use these numbers to start the names of project folders in my home directory to ease navigation on the command line. Your home folder can hold over 10,000 files. There is no need to use `Documents`.
+1. Assign project numbers to projects in a separate database or spreadsheet. I also use these numbers to start project folder names in my home directory to make command-line navigation easier. Your home folder can hold over 10,000 files. You don't need to use `Documents`.
 2. Edit the file paths in hmj.py to fit your workflow.
-3. Install the required Python packages. Make sure matplotlib is not yet built in Python 3.13. I use Python 3.11. The Python modules `calmap` and `calplot` will likely need to be installed using 'pip'. It may be best to use a `conda` or `pyenv` environment to avoid the Python dependency nightmare at the expense of wasting disk space with redundant files.
+3. Install the required Python packages. Make sure matplotlib isn't built into Python 3.13. I use Python 3.11. The Python modules `calmap` and `calplot` will likely need to be installed using 'pip'. It may be best to use a `conda` or `pyenv` environment to avoid the Python dependency nightmare at the expense of wasting disk space with redundant files.
 4. If you wish, set up a cron job to run hmj.py every morning and display the heatmap.
 
-The cron job calls the following zsh alias. I am using a `pyenv` environment made with Python3.11 installed with `homebrew`.
+The cron job calls the following zsh alias. I am using a `pyenv` environment with Python 3.11 installed via `homebrew`.
 
 ```bash
 alias hmj='cd ~/6003TimeTracking/cb && source python311-env/bin/activate && ./python311-env/bin/python3.11 hmj.py && deactivate && echo "Run hmj.py and show total effort as a heatmap."'
@@ -93,7 +92,7 @@ gac () {
 	then
 		echo "$0: too many arguments" >&2
 		echo "Usage: gca filename 'message about the commit'"
-		echo "Note absence of file extension .tex"
+		echo "Note: absence of file extension .tex"
 		return 2
 	fi
 	git add "$1"
@@ -109,7 +108,7 @@ mooerslab/writing-time-splitbox-heatmap.
 |Version      | Changes                                                                                                                                  | Date                 |
 |:------------|:---------------------------------------------------------------------------------------------------------------------------------------- |:---------------------|
 | Version 0.1 |   Added badges, funding, and update table.  Initial commit.                                                                              | 2024 December 4      |
-| Version 0.2 |   Light editing of the README.md file.                                                                                                   | 2024 December 16      |
+| Version 0.2 |   Light edits to README.md.                                                                                                   | 2024 December 16      |
 | Version 0.3 | Added code for the database table. Combined grant and journal article writing effort.                                                        | 2025 June 22      |
 | Version 0.4 |   Updated code to accommodate the new year.                                                                                              | 2026 January 27      |
 | Version 0.5 |   Lightly edited the README.md file to improve readability.   																			| 2026 February 12  |
